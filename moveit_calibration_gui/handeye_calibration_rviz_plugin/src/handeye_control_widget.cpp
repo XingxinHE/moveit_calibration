@@ -37,7 +37,7 @@
 #include <moveit/handeye_calibration_rviz_plugin/handeye_control_widget.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include <rclcpp/rclcpp.hpp>
-#include <moveit/utils/moveit_error_code.hpp>
+#include <moveit/utils/moveit_error_code.h>
 
 
 namespace moveit_rviz_plugin
@@ -775,6 +775,11 @@ void ControlTabWidget::setGroupName(const std::string& group_name)
   {
     RCLCPP_ERROR(node_->get_logger(), "%s", ex.what());
   }
+}
+
+void ControlTabWidget::planningGroupNamespaceChanged()
+{
+  // TODO: Implement namespace change handling if needed
 }
 
 void ControlTabWidget::fillPlanningGroupNameComboBox()
